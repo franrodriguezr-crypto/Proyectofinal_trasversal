@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="0ECAC83F-10AC-CF2E-D510-C928D3DA6376" containerWithKeyObject="AFADD529-4DF9-C6F4-B455-2035186631B9" localFKIndex="0250A450-9E95-8AC7-3C20-76AC2A4BF423" name="Recuperacion_disco_OrdenRecuperacion_FK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>7CC55F58-1454-CCAF-D54D-DC9CC6967712</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<referredTableLongName>OrdenRecuperacion</referredTableLongName>
+<arc>90AF2CA4-64FB-BBD4-7528-87A2E7272C68</arc>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>6338EC63-3BCF-FB55-B37A-04814BF437A7</referredTableID>
+<keyObject>178A7BAA-50F0-DF01-D538-7198D9F2C595</keyObject>
+<referredKeyID>178A7BAA-50F0-DF01-D538-7198D9F2C595</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>codigo</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

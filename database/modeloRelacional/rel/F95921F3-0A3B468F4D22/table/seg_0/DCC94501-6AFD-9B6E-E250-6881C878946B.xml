@@ -1,0 +1,62 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="DCC94501-6AFD-9B6E-E250-6881C878946B" name="Solicitante">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>51B6E57F-757E-E1A1-8F3C-3AA200D745D6</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo" id="73E12DD0-FA4D-80D1-5A51-243E927FC74F">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>3643905A-61B5-44E8-DD18-AD4FBB064D17</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre" id="8ABC2C09-ADA4-0CE5-15AF-560BEC144F3E">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>2DD8B9CC-63CF-D6D3-84EB-B4CF633DC03D</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>100</dataTypeSize>
+<ownDataTypeParameters>100,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="correo" id="5251C319-AC15-5CD0-6C37-67015EE177E9">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>380DA7AB-32C5-5A8E-F820-C1A4A53CF06A</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2E214841-0C11-B4FC-C45F-6691EFF1D856" name="Solicitante_PK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>340C322A-8FF7-D3DC-C63D-48E42F9688A9</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="73E12DD0-FA4D-80D1-5A51-243E927FC74F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

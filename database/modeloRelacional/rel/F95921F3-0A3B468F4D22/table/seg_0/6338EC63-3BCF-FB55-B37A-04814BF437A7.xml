@@ -1,0 +1,112 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6338EC63-3BCF-FB55-B37A-04814BF437A7" name="OrdenRecuperacion">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>08246DC9-75A3-C993-7F0C-359F1D838B86</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo" id="EFE913F1-943F-F2B5-FFC3-91A258034F5B">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>5DDD21E5-CB8B-03A5-1051-2330853F6311</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Descripcion" id="DCE68917-8FA6-C06F-D867-CA8EA76D7DE6">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>464C31D6-201D-4D49-AB27-B7128B77C27C</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500</dataTypeSize>
+<ownDataTypeParameters>500,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cantidad_equipos" id="E53B0705-0201-96CC-80DB-3E15EF0D5F31">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>0EAF373C-0B3C-ACF2-D579-845A5E736DBB</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="6CC19053-CFB3-3BC5-9434-91E838BFF39F">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>E2B06146-61D7-7897-7FD5-3AA1DAB4C7BD</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo" id="2A13BB6B-4D81-B329-01A4-5949CF93A5CF">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>649181BA-E019-053B-A7CE-B0A1D4F48423</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Solicitante_codigo" id="84266E6B-B4EF-CCD2-AFDA-8D2BE5B81FF5">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>BD50057D-42A2-EAA1-B2EE-71B8A9D4DBD5</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="0ADD7709-5119-7471-ECC2-FE9FEC22D980" referredColumn="73E12DD0-FA4D-80D1-5A51-243E927FC74F"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="178A7BAA-50F0-DF01-D538-7198D9F2C595" name="OrdenRecuperacion_PK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>5FE2C5C4-22E9-FCD9-21DD-3697C5B640A4</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="EFE913F1-943F-F2B5-FFC3-91A258034F5B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D3F72529-DA93-51EF-FF03-2F6FEA7A98BF" name="OrdenRecuperacion_Solicitante_FK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:36 UTC</createdTime>
+<generatorID>43EAFCE1-8174-A810-19C3-2C923C6C86DA</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="84266E6B-B4EF-CCD2-AFDA-8D2BE5B81FF5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

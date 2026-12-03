@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="08246DC9-75A3-C993-7F0C-359F1D838B86" name="OrdenRecuperacion">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:34:42 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<completeSubtypes>true</completeSubtypes>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="codigo" id="5DDD21E5-CB8B-03A5-1051-2330853F6311">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:47:35 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="Descripcion" id="464C31D6-201D-4D49-AB27-B7128B77C27C">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:34:58 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>500</dataTypeSize>
+<ownDataTypeParameters>500,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cantidad_equipos" id="0EAF373C-0B3C-ACF2-D579-845A5E736DBB">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:35:25 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="E2B06146-61D7-7897-7FD5-3AA1DAB4C7BD">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:35:48 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>15</dataTypeSize>
+<ownDataTypeParameters>15,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo" id="649181BA-E019-053B-A7CE-B0A1D4F48423">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:48:39 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo1" id="BD50057D-42A2-EAA1-B2EE-71B8A9D4DBD5">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:50:27 UTC</createdTime>
+<generatorID>43EAFCE1-8174-A810-19C3-2C923C6C86DA</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<referedAttribute>3643905A-61B5-44E8-DD18-AD4FBB064D17</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="5FE2C5C4-22E9-FCD9-21DD-3697C5B640A4" name="OrdenRecuperacion PK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 10:48:02 UTC</createdTime>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<engineerTo>
+<item key="F95921F3-01AF-DC37-3080-0A3B468F4D22" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>5DDD21E5-CB8B-03A5-1051-2330853F6311</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

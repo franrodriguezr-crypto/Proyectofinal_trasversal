@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AE2EB07C-81D8-01BB-0F32-DFE3FE2402C1" name="Recuperacion_memoria">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>2F92B988-8536-B4A2-6326-5E6539FB7CE6</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="codigo" id="C4CAF1D7-D466-028E-57A9-944D16083A2D">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>5DDD21E5-CB8B-03A5-1051-2330853F6311</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="0D019D8C-0D49-FCA7-CDA3-36C2ACF598E9" referredColumn="EFE913F1-943F-F2B5-FFC3-91A258034F5B"/>
+</associations>
+</Column>
+<Column name="medio" id="29A7EFA6-F14C-62F9-A76B-20FA087C37AB">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>A0EC367B-0736-FB57-813B-26CD3CA60775</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="entrega" id="7A6F0084-020A-52F6-C2F2-BEEA1E26ED74">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>F1433514-0C02-7166-FE51-EA738559E36D</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="23B19A42-2985-4FFF-51AF-FDC8F7640384" name="Recuperacion_memoria_PK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>5FE2C5C4-22E9-FCD9-21DD-3697C5B640A4</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C4CAF1D7-D466-028E-57A9-944D16083A2D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="E7B8E601-C715-F6B2-1F23-B1A947E1F3D5" name="Recuperacion_memoria_OrdenRecuperacion_FK">
+<createdBy>Fran</createdBy>
+<createdTime>2026-12-02 11:17:35 UTC</createdTime>
+<generatorID>96E45630-F2C2-BE97-DC14-C58E7B6D4FCF</generatorID>
+<ownerDesignName>modeloRelacional</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C4CAF1D7-D466-028E-57A9-944D16083A2D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
