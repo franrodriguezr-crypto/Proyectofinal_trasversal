@@ -5,13 +5,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionDB {
-    private static final String URL="jdbc:mysql://localhost:3306/tecnorescate";
-    private static final String USER="tecnorescate_app";
-    private static final String CONTRASENA= System.getenv("DB_PASSWORD");
+    private static final String URL = "jdbc:mysql://localhost:3306/tecnorescate";
+    private static final String USUARIO = "tecnorescate_app";
 
-    private ConexionDB(){
+    private ConexionDB() {
     }
-    public static Connection obtenerConexion() throws SQLException{
-        return DriverManager.getConnection(URL, USER, CONTRASENA);
+
+    public static Connection obtenerConexion() throws SQLException {
+        String contrasena = System.getenv("DB_PASSWORD");
+        if (contrasena == null || contrasena.isEmpty()) {
+            throw new SQLException("La variable de entorno DB_PASSWORD no está configurada.");
+        }
+        return DriverManager.getConnection(URL, USUARIO, contrasena);
     }
 }
