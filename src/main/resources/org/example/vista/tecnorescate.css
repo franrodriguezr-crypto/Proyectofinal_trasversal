@@ -1,0 +1,47 @@
+.pagina {
+    -fx-background-color: #f1f5f9;
+    -fx-padding: 22;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #253449;
+}
+
+.titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.contenido-formulario {
+    -fx-padding: 14 6 14 0;
+}
+
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.seccion {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-padding: 12;
+}
+
+.button {
+    -fx-padding: 7 16;
+}
+
+.boton-principal {
+    -fx-background-color: #264c6e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-principal:hover, .boton-principal:focused {
+    -fx-background-color: #1a3956;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #e2e8f0;
+}

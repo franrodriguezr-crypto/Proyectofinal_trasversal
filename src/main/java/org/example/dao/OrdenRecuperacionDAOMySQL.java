@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +23,11 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
 
     @Override
     public void registrar(OrdenRecuperacion orden) throws SQLException {
+        registrar(orden, false);
+    }
+
+    @Override
+    public void registrar(OrdenRecuperacion orden, boolean solicitanteNuevo) throws SQLException {
         String tipo = obtenerTipo(orden);
         String sql = """
                 INSERT INTO OrdenRecuperacion
@@ -31,6 +37,9 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
         try (Connection conexion = ConexionDB.obtenerConexion()) {
             conexion.setAutoCommit(false);
             try {
+                if (solicitanteNuevo) {
+                    registrarSolicitante(conexion, orden.getSolicitante());
+                }
                 verificarCupo(conexion, orden.getSolicitante().getCodigo());
                 guardarDatosComunes(conexion, sql, orden, tipo, "Pendiente");
                 guardarDetalle(conexion, orden, true);
@@ -67,6 +76,11 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
 
     @Override
     public void actualizar(OrdenRecuperacion orden) throws SQLException {
+        actualizar(orden, false);
+    }
+
+    @Override
+    public void actualizar(OrdenRecuperacion orden, boolean solicitanteNuevo) throws SQLException {
         String tipo = obtenerTipo(orden);
         String sql = """
                 UPDATE OrdenRecuperacion
@@ -85,6 +99,9 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
                     codigoAnterior = resultado.getString("solicitante_codigo");
                 }
 
+                if (solicitanteNuevo) {
+                    registrarSolicitante(conexion, orden.getSolicitante());
+                }
                 String codigoDestino = orden.getSolicitante().getCodigo();
                 if (!codigoDestino.equals(codigoAnterior)) {
                     verificarCupo(conexion, codigoDestino);
@@ -162,6 +179,17 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
         }
     }
 
+    private void registrarSolicitante(Connection conexion, Solicitante solicitante) throws SQLException {
+        try {
+            SolicitanteDAOMySQL.registrar(conexion, solicitante);
+        } catch (SQLIntegrityConstraintViolationException error) {
+            if (error.getErrorCode() == 1062) {
+                throw new IllegalArgumentException("Ya existe el solicitante " + solicitante.getCodigo() + ".", error);
+            }
+            throw error;
+        }
+    }
+
     private void verificarCupo(Connection conexion, String codigoSolicitante) throws SQLException {
         // El bloqueo se mantiene hasta el commit o rollback de la orden.
         String sql = "SELECT codigo FROM solicitante WHERE codigo = ? FOR UPDATE";
@@ -175,7 +203,7 @@ public class OrdenRecuperacionDAOMySQL implements OrdenRecuperacionDAO {
         }
 
         if (contarPorSolicitante(conexion, codigoSolicitante) >= MAXIMO_ORDENES) {
-            throw new IllegalArgumentException("El solicitante " + codigoSolicitante + " ya tiene cinco órdenes.");
+            throw new IllegalArgumentException("El solicitante " + codigoSolicitante + " ya tiene cinco órdenes. R2 permite hasta cinco, contando todos los estados.");
         }
     }
 

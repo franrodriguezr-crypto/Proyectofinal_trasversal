@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.PrincipalController" stylesheets="@tecnorescate.css"
+      styleClass="pagina" spacing="18" prefWidth="900" prefHeight="550">
+    <Label text="TecnoRescate" styleClass="titulo"/>
+    <HBox spacing="16">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Buscar orden"/>
+            <TextField fx:id="campoBusqueda" promptText="Código de la orden o nombre del solicitante"/>
+        </VBox>
+        <VBox spacing="6">
+            <Label text="Tipo de recuperación"/>
+            <ComboBox fx:id="filtroTipo" prefWidth="210"/>
+        </VBox>
+    </HBox>
+    <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="columnaCodigo" text="Código" prefWidth="110"/>
+            <TableColumn fx:id="columnaTipo" text="Tipo" prefWidth="200"/>
+            <TableColumn fx:id="columnaSolicitante" text="Solicitante" prefWidth="220"/>
+            <TableColumn fx:id="columnaEstado" text="Estado" prefWidth="120"/>
+            <TableColumn fx:id="columnaValor" text="Valor" prefWidth="125"/>
+        </columns>
+        <placeholder>
+            <Label text="No hay órdenes para mostrar."/>
+        </placeholder>
+    </TableView>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Eliminar" onAction="#eliminar"/>
+        <Button text="Editar" onAction="#editar"/>
+        <Button text="Registrar" onAction="#registrar" styleClass="boton-principal"/>
+    </HBox>
+</VBox>

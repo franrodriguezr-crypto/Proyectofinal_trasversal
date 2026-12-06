@@ -43,11 +43,15 @@ public class Repository {
     }
 
     public void registrarOrden(OrdenRecuperacion orden) throws SQLException {
+        registrarOrden(orden, false);
+    }
+
+    public void registrarOrden(OrdenRecuperacion orden, boolean solicitanteNuevo) throws SQLException {
         if (existeCodigoOrden(orden.getCodigo())) {
             throw new IllegalArgumentException("Ya existe la orden " + orden.getCodigo() + ".");
         }
         try {
-            ordenDAO.registrar(orden);
+            ordenDAO.registrar(orden, solicitanteNuevo);
         } catch (SQLIntegrityConstraintViolationException error) {
             if (error.getErrorCode() == 1062) {
                 throw new IllegalArgumentException("Ya existe la orden " + orden.getCodigo() + ".", error);
@@ -61,7 +65,10 @@ public class Repository {
     }
 
     public List<OrdenRecuperacion> listarOrdenes(String texto) throws SQLException {
-        List<OrdenRecuperacion> ordenes = listarOrdenes();
+        return buscarOrdenes(listarOrdenes(), texto);
+    }
+
+    public List<OrdenRecuperacion> buscarOrdenes(List<OrdenRecuperacion> ordenes, String texto) {
         if (texto == null || texto.isBlank()) {
             return ordenes;
         }
@@ -79,7 +86,11 @@ public class Repository {
     }
 
     public void actualizarOrden(OrdenRecuperacion orden) throws SQLException {
-        ordenDAO.actualizar(orden);
+        actualizarOrden(orden, false);
+    }
+
+    public void actualizarOrden(OrdenRecuperacion orden, boolean solicitanteNuevo) throws SQLException {
+        ordenDAO.actualizar(orden, solicitanteNuevo);
     }
 
     public void eliminarOrden(String codigo) throws SQLException {

@@ -13,9 +13,14 @@ import java.util.List;
 public class SolicitanteDAOMySQL implements SolicitanteDAO {
     @Override
     public void registrar(Solicitante solicitante) throws SQLException {
+        try (Connection conexion = ConexionDB.obtenerConexion()) {
+            registrar(conexion, solicitante);
+        }
+    }
+
+    static void registrar(Connection conexion, Solicitante solicitante) throws SQLException {
         String sql = "INSERT INTO solicitante (codigo, nombre, correo) VALUES (?, ?, ?)";
-        try (Connection conexion = ConexionDB.obtenerConexion();
-             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+        try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setString(1, solicitante.getCodigo());
             sentencia.setString(2, solicitante.getNombre());
             sentencia.setString(3, solicitante.getCorreo());
@@ -56,7 +61,11 @@ public class SolicitanteDAOMySQL implements SolicitanteDAO {
     }
 
     private Solicitante leerSolicitante(ResultSet resultado) throws SQLException {
-        return new Solicitante(resultado.getString("codigo"), resultado.getString("nombre"),
-                resultado.getString("correo"));
+        String codigo = resultado.getString("codigo");
+        try {
+            return new Solicitante(codigo, resultado.getString("nombre"), resultado.getString("correo"));
+        } catch (IllegalArgumentException error) {
+            throw new SQLException("Datos inválidos en el solicitante " + codigo + ".", error);
+        }
     }
 }

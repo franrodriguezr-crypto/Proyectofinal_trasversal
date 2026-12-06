@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controller.FormularioController" stylesheets="@tecnorescate.css"
+            styleClass="pagina" prefWidth="640" prefHeight="650">
+    <top>
+        <Label fx:id="tituloFormulario" text="Registrar orden" styleClass="titulo"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox spacing="14" styleClass="contenido-formulario">
+                <GridPane styleClass="seccion" hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="125"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Código"/>
+                    <TextField fx:id="campoCodigo" promptText="REC-0001" GridPane.columnIndex="1"/>
+                    <Label text="Descripción" GridPane.rowIndex="1"/>
+                    <TextArea fx:id="campoDescripcion" prefRowCount="3" wrapText="true"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Cantidad de equipos" GridPane.rowIndex="2"/>
+                    <TextField fx:id="campoCantidad" promptText="1 a 100"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Estado" GridPane.rowIndex="3"/>
+                    <ComboBox fx:id="comboEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Tipo de recuperación" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="comboTipo" promptText="Seleccione un tipo" onAction="#actualizarCamposTipo"
+                              maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                </GridPane>
+
+                <GridPane fx:id="datosDisco" styleClass="seccion" hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="125"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Gigabytes"/>
+                    <TextField fx:id="campoGigabytes" promptText="1 a 500" GridPane.columnIndex="1"/>
+                    <Label text="Prioridad" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="comboPrioridad" maxWidth="Infinity"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+
+                <GridPane fx:id="datosMemoria" styleClass="seccion" hgap="14" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="125"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Medio"/>
+                    <ComboBox fx:id="comboMedio" maxWidth="Infinity" GridPane.columnIndex="1"/>
+                    <Label text="Entrega" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="comboEntrega" maxWidth="Infinity"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+
+                <VBox styleClass="seccion" spacing="8">
+                    <Label text="Solicitante"/>
+                    <ComboBox fx:id="comboSolicitante" promptText="Seleccione un solicitante"
+                              onAction="#actualizarCamposSolicitante" maxWidth="Infinity"/>
+                    <GridPane fx:id="datosSolicitanteNuevo" hgap="14" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="125"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Código del solicitante"/>
+                        <TextField fx:id="campoCodigoSolicitante" promptText="ENT-0001" GridPane.columnIndex="1"/>
+                        <Label text="Nombre" GridPane.rowIndex="1"/>
+                        <TextField fx:id="campoNombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Correo" GridPane.rowIndex="2"/>
+                        <TextField fx:id="campoCorreo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Cancelar" onAction="#cerrar" cancelButton="true"/>
+            <Button text="Guardar" onAction="#guardar" styleClass="boton-principal"/>
+        </HBox>
+    </bottom>
+</BorderPane>
