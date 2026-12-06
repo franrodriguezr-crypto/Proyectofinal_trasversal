@@ -145,10 +145,10 @@ ALTER TABLE recuperacion_disco
 
 
 INSERT INTO solicitante (codigo, nombre, correo)
-VALUES ('ENT-0001', 'Carlos Perez', 'carlos@example.com');
+VALUES ('ENT-0001', 'Carlos Perez', 'carlos@tecnorescate.cl');
 
 INSERT INTO solicitante (codigo, nombre, correo)
-VALUES ('ENT-0002', 'Camila Torres', 'camila@example.com');
+VALUES ('ENT-0002', 'Camila Torres', 'camila@tecnorescate.cl');
 
 
 
