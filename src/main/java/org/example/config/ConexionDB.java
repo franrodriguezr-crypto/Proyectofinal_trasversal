@@ -18,4 +18,13 @@ public class ConexionDB {
         }
         return DriverManager.getConnection(URL, USUARIO, contrasena);
     }
+
+    public static void cerrarConexion(Connection conexion)
+            throws SQLException {
+
+        if (conexion != null && !conexion.isClosed()) {
+            conexion.close();
+        }
+    }
+
 }
