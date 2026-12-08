@@ -1,3 +1,6 @@
+-- Ejecutar desde una conexión root
+-- Remplazar 'contrasena_user' por la local
+
 CREATE USER IF NOT EXISTS 'tecnorescate_app'@'localhost'
 IDENTIFIED BY 'contrasena_user';
 
